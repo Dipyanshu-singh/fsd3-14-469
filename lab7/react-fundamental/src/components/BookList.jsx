@@ -1,5 +1,4 @@
 //rfce 
-import {books} from './data.js';
 import Book from "./Book";
 
 function BookList() {

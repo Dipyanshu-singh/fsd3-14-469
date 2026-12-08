@@ -6,24 +6,29 @@
 // component first character must be capital
 
 
+
 import { useState } from 'react'
 import './App.css'
 import BookList from './components/BookList';
-
-
+import MyButton from './components/myButton';
+import StateTest from './components/stateTest';
+import Products from './components/Products';
 
 export default function App() {
+  const [counter, setCounter] = useState(10);
 
+  function handleClick() {
+    setCounter(counter+ 1);
+  }
 
   return (
     <>
-      <h1>Book Store</h1>
-
-      <BookList/>
-      <Hello {...books[0]}/>
-      {
-        books.map((item)=><Hello {...item}/>)
-      }
+      
+      {/* <MyButton/>
+      <StateTest/> */}
+      <Products/>
+      
     </>
   );
 }
+
