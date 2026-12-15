@@ -1,31 +1,62 @@
-import { useState } from 'react'
+import { useEffect, useState } from "react";
 
-const Products=()=>{
-    const[products,setProducts]=useState([]);
-    const loadProducts=async()=>{
-        try{
-            const res= await fetch("https://dummyjson.com/products");
-            const data=await res.json();
-            setProducts(data);
-            console.log(data);
-        }
-        catch (error){
-            console.log("Error:",error);
-        }
-    };
-    useEffect(()=>{
-        loadProducts();
-    },[])
-    return (
-        <>
-        
-            <h1>Total{products.total} Products found</h1>
-            {
-            
-            }
-        
-        </>
+const Products = () => {
+  const [products, setProducts] = useState([]);
+  const loadProducts = async () => {
+    try {
+      const res = await fetch("https://dummyjson.com/products");
+      const data = await res.json();
+      setProducts(data.products);
+      console.log(data.products);
+    } catch (error) {
+      console.log("Error:", error);
+    }
+  };
+  useEffect(() => {
+    loadProducts();
+  }, []);
 
-    );
+return (
+  <div className="mx-auto max-w-7xl px-4 py-8">
+    <h1 className="mb-6 text-2xl font-bold text-gray-900">
+      Total {products.length} Products found
+    </h1>
+
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      {products.map((item, index) => (
+        <div
+          key={item.id ?? index}
+          className="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md"
+        >
+          <img
+            src={item.thumbnail}
+            alt={item.title}
+            className="h-48 w-full object-cover"
+          />
+
+          <div className="flex flex-1 flex-col p-4">
+            <h2 className="line-clamp-2 text-lg font-semibold text-gray-900">
+              {item.title}
+            </h2>
+            <h3 className="mt-1 text-sm text-amber-600">
+              Rating: {item.rating}
+            </h3>
+            <h4 className="mt-2 text-base font-bold text-gray-800">
+              price: {item.price}
+            </h4>
+
+            <button
+              type="button"
+              className="mt-auto w-full rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700 active:scale-[0.99]"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
 };
 export default Products;

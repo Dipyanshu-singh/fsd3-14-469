@@ -13,21 +13,12 @@ import BookList from './components/BookList';
 import MyButton from './components/myButton';
 import StateTest from './components/stateTest';
 import Products from './components/Products';
+import Products19 from './components/Products19';
 
-export default function App() {
-  const [counter, setCounter] = useState(10);
-
-  function handleClick() {
-    setCounter(counter+ 1);
-  }
-
+export default function App(){
   return (
     <>
-      
-      {/* <MyButton/>
-      <StateTest/> */}
-      <Products/>
-      
+      <Products19/>
     </>
   );
 }
